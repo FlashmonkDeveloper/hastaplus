@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Hasta+ for Android</title>
+<meta name="description" content="Control your Android phone without touching it: hand gestures, blink scroll, an air cursor and games.">
+<meta property="og:title" content="Hasta+: control your phone without touching it">
+<meta property="og:description" content="Hand gestures, blink scroll, an air cursor and games. Free on Android.">
+<meta property="og:image" content="https://flashmonkdeveloper.github.io/hastaplus/icon.png">
+<meta name="theme-color" content="#F3F1EB">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#F3F1EB; --card:#FCFBF8; --ink:#262927; --soft:#575C58; --jade:#3F6B57; --mint:#D6E8DD; --line:#DFDDD5; --on:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#161917; --card:#1F2421; --ink:#ECEEEA; --soft:#B3BAB4; --jade:#A3CBB5; --mint:#22352B; --line:#343A36; --on:#15291F; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.45 system-ui, Roboto, "Segoe UI", sans-serif; -webkit-text-size-adjust:100%; }
+  main { max-width:480px; margin:0 auto; padding:28px 20px 40px; }
+  .app { display:flex; align-items:center; gap:14px; }
+  .app img { width:64px; height:64px; border-radius:16px; border:1px solid var(--line); }
+  .app b { display:block; font-size:22px; line-height:1.2; }
+  .app span { color:var(--soft); font-size:15px; }
+  h1 { font-size:32px; line-height:1.12; letter-spacing:-.02em; margin:22px 0 8px; text-wrap:balance; }
+  p { margin:0; color:var(--soft); }
+  .btn { display:block; width:100%; min-height:56px; padding:16px; border-radius:16px; border:0; font-family:inherit; font-size:18px; font-weight:600; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer; }
+  .install { background:var(--jade); color:var(--on); margin:22px 0 14px; }
+  .btn:focus-visible, a:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .shots { display:flex; gap:12px; overflow-x:auto; margin:24px -20px 0; padding:0 20px 8px; scroll-snap-type:x proximity; scroll-padding:20px; scrollbar-width:none; }
+  .shots img { flex:0 0 auto; width:172px; height:auto; aspect-ratio:9/16; border-radius:18px; scroll-snap-align:start; }
+  .help { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-top:24px; }
+  h2 { font-size:18px; margin:0 0 6px; }
+  .help p { font-size:15.5px; }
+  .copy { background:var(--mint); color:var(--ink); margin:14px 0 12px; min-height:50px; padding:13px; font-size:16.5px; }
+  .url { font-size:14px; overflow-wrap:anywhere; }
+  .url a, .foot a { color:var(--jade); }
+  .foot { margin-top:22px; font-size:15px; }
+  .foot a { display:inline-block; padding:8px 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="app">
+    <img src="icon.png" alt="" width="64" height="64">
+    <div><b>Hasta+</b><span>Free on Android</span></div>
+  </div>
+
+  <h1>Control your phone without touching it</h1>
+  <p>Flick a finger in the air for the next Reel, scroll with a blink, or move a cursor with your hand.</p>
+
+  <a class="btn install" id="install" href="https://play.google.com/store/apps/details?id=com.flashmonk.hastaplus">Install from Google Play</a>
+  <p id="note">Hand and eye tracking run on your phone. Camera images are never saved or uploaded.</p>
+
+  <div class="shots" tabindex="0" role="group" aria-label="What Hasta+ does">
+    <img src="reels.webp" width="480" height="853" alt="Scroll Reels without touching: flick your hand in the air for the next Reel, Short or TikTok.">
+    <img src="blink.webp" width="480" height="853" alt="Blink Scroll: close your eyes for half a second and the next video plays.">
+    <img src="airmouse.webp" width="480" height="853" alt="Air mouse: point to move the cursor, pinch to tap.">
+    <img src="games.webp" width="480" height="853" alt="Play games in the air: balloon pop, dino jump and fruit chop.">
+  </div>
+
+  <section class="help">
+    <h2>Google Play didn't open?</h2>
+    <p>Copy the link, then paste it into Chrome.</p>
+    <button class="btn copy" id="copy" type="button">Copy link</button>
+    <p class="url"><a href="https://play.google.com/store/apps/details?id=com.flashmonk.hastaplus">https://play.google.com/store/apps/details?id=com.flashmonk.hastaplus</a></p>
+  </section>
+
+  <p class="foot"><a href="https://youtube.com/shorts/RPVxCnhBloM">Watch the setup guide</a><br><a href="https://flashmonkdeveloper.github.io/hastaplus-privacy/">Privacy policy</a></p>
+</main>
+<script>
+  var STORE = 'https://play.google.com/store/apps/details?id=com.flashmonk.hastaplus';
+  var ua = navigator.userAgent;
+
+  // On Android, ask the phone to open the Play Store app. If it can't, Android opens the normal link.
+  if (/Android/i.test(ua)) {
+    document.getElementById('install').href =
+      'intent://play.google.com/store/apps/details?id=com.flashmonk.hastaplus' +
+      '#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    document.getElementById('note').textContent = 'Hasta+ is for Android phones only. Open this page on an Android phone to install it.';
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var button = this;
+    function show(text) { button.textContent = text; setTimeout(function () { button.textContent = 'Copy link'; }, 3000); }
+    function oldWay() {
+      var t = document.createElement('textarea');
+      t.value = STORE; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      t.remove(); button.focus();
+      show(ok ? 'Link copied' : 'Press and hold the link below to copy it');
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(STORE).then(function () { show('Link copied'); }, oldWay);
+    } else { oldWay(); }
+  });
+</script>
+</body>
+</html>
