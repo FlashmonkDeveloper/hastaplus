@@ -72,12 +72,8 @@
   var STORE = 'https://play.google.com/store/apps/details?id=com.flashmonk.hastaplus';
   var ua = navigator.userAgent;
 
-  // On Android, ask the phone to open the Play Store app. If it can't, Android opens the normal link.
-  if (/Android/i.test(ua)) {
-    document.getElementById('install').href =
-      'intent://play.google.com/store/apps/details?id=com.flashmonk.hastaplus' +
-      '#Intent;scheme=https;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
-  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+  // The Install button is the plain Play Store link: inside Instagram it opens the Play Store with no warning.
+  if (/iPhone|iPad|iPod/i.test(ua)) {
     document.getElementById('note').textContent = 'Hasta+ is for Android phones only. Open this page on an Android phone to install it.';
   }
 
